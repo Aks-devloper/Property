@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Property Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div style="text-align: right; margin: 10px;">
+        {% if 'user' in session %}
+            <p style="color: white;">Welcome, {{ session['user'] }} | <a href="{{ url_for('logout') }}" style="color: yellow;">Logout</a></p>
+        {% else %}
+            <a href="{{ url_for('login') }}" style="color: yellow; margin-right: 10px;">Login</a> | 
+            <a href="{{ url_for('signup') }}" style="color: yellow;">Signup</a>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        <h2>🏡 Bangalore Property Price Prediction</h2>
+
+        <form id="predictionForm">
+            <label>📍 Location:</label>
+            <select id="location" name="location">
+                <option value="none">Select Location</option>
+                {% for loc in locations %}
+                    <option value="{{ loc }}">{{loc}}</option>
+                {% endfor %}
+            </select>
+
+            <label>📏 Square Feet:</label>
+            <input type="number" id="sqft" name="sqft" required>
+
+            <label>🏠 BHK:</label>
+            <input type="number" id="bhk" name="bhk" required>
+
+            <label>🚿 Bathrooms:</label>
+            <input type="number" id="bath" name="bath" required>
+
+            <button type="submit">💰 Predict Price</button>
+        </form>
+
+        <h3 class="result" id="priceResult"></h3>
+        <div id="priceResult" style="font-size: 20px; font-weight: bold; color: white;"></div>
+    </div>
+    <!-- Link external JavaScript file -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
